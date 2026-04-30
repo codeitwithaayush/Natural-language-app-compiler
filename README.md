@@ -7,7 +7,7 @@ Not a chatbot. Not a code generator. **A compiler.**
 ---
 
 ## 🔗 Live Demo
-[Try it live on Vercel](https://your-live-demo-link.vercel.app)
+[Try it live on Vercel]([https://your-live-demo-link.vercel.app](https://natural-language-app-compiler.vercel.app/))
 
 ## 💡 The Idea
 When you ask ChatGPT to "build me a CRM," it gives you code snippets to read and manually wire together. That is an assistant. **This is a compiler.**
