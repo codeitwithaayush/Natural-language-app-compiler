@@ -1,70 +1,108 @@
-# Getting Started with Create React App
+# 🧠 Natural Language App Compiler
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> **Transform plain English into a complete, validated, executable application config using a deterministic multi-stage AI pipeline.**
 
-## Available Scripts
+Not a chatbot. Not a code generator. **A compiler.**
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🔗 Live Demo
+[Try it live on Vercel](https://your-live-demo-link.vercel.app)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 💡 The Idea
+When you ask ChatGPT to "build me a CRM," it gives you code snippets to read and manually wire together. That is an assistant. **This is a compiler.**
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+**The Flow:**  
+`English Prompt` ⮕ `5-Stage Pipeline` ⮕ `Structured Config` ⮕ `Runtime Scaffolder`
 
-### `npm test`
+You type one sentence. The system produces a complete, cross-validated machine-readable blueprint covering every layer of your application—ready to be executed by a code generator.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## ✨ What Gets Generated
+From a single prompt like:  
+*"Build a CRM with login, contacts, dashboard, and a premium plan with payments."*
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The compiler produces a synchronized blueprint:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Layer | What's Inside |
+| :--- | :--- |
+| **UI** | Pages, routes, components, layouts |
+| **API** | REST endpoints, methods, auth flags, request/response shapes |
+| **Database** | Tables, columns, types, indexes, relations |
+| **Auth** | Strategy, roles, per-role permissions |
+| **Business Logic** | Premium feature gates, role guards |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## 🏗️ Pipeline Architecture
+The system uses a rigid, sequential pipeline to ensure logical consistency. One prompt to an LLM = immediate failure. This is **engineered**, not just prompted.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1.  **Stage 1: Intent Extraction** ⮕ Features, entities, roles, and constraints.
+2.  **Stage 2: System Design** ⮕ Pages, endpoints, DB tables, and user flows.
+3.  **Stage 3: Schema Generation** ⮕ Full technical JSON for UI/API/DB/Auth.
+4.  **Stage 4: Validation & Repair** ⮕ The "Core" that fixes cross-layer inconsistencies.
+5.  **Stage 5: Refinement** ⮕ Assumption logging and conflict resolution.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🔧 Validation + Repair Engine
+This is the heart of the system. It detects and fixes inconsistencies automatically—no blind retries.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+*   **API Integrity:** Ensures endpoints reference valid DB tables.
+*   **Auth Consistency:** Auto-injects missing roles across all layers.
+*   **Logic Mapping:** If you mention "payments," it ensures a `subscriptions` table exists.
+*   **JSON Sanitization:** Strips fences and extracts clean blocks.
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🚀 Getting Started
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Prerequisites
+*   Node.js 18+
+*   Groq API Key ([Get one for free here](https://console.groq.com))
 
-### Code Splitting
+### Installation
+```bash
+git clone https://github.com/codeitwithaayush/Natural-language-app-compiler.git
+cd Natural-language-app-compiler
+npm install
+Environment Setup
+Create a .env file in the root:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Code snippet
+REACT_APP_GROQ_API_KEY=your_groq_api_key_here
+Run the Compiler
+Bash
+npm start
+The UI opens at http://localhost:3000.
 
-### Analyzing the Bundle Size
+📦 Using the Output
+The compiled JSON can be fed into the included generator script to scaffold a real Next.js app:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Copy the compiled config from the "Compiled Config" tab in the UI.
 
-### Making a Progressive Web App
+Save it as app-config.json in your target directory.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Run the generator:
 
-### Advanced Configuration
+Bash
+node generate.js
+What gets created:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+prisma/schema.prisma — Database schema ready to migrate.
 
-### Deployment
+pages/api/ — Next.js API routes per endpoint.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+pages/ — UI page scaffolds.
 
-### `npm run build` fails to minify
+lib/auth.js — Role-based auth middleware.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+🛠️ Tech Stack
+Frontend: React 18
+
+Inference: Groq API
+
+Model: LLaMA 3.3 70B
+
+Target Output: Next.js, Prisma, Tailwind CSS
